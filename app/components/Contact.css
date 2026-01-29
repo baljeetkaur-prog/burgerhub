@@ -1,0 +1,237 @@
+.contact-page {
+  font-family: 'MinionPro', serif;
+}
+
+/* =====================
+   CONTACT BANNER
+===================== */
+.contact-banner {
+  position: relative;
+  width: 100%;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.contact-bg {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+}
+
+.contact-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 2;
+}
+
+.contact-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: #fff;
+}
+
+.contact-content h1 {
+  font-size: 3.5rem;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.contact-breadcrumb {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  font-size: 1rem;
+}
+
+.contact-breadcrumb a {
+  color: #BB961F;
+  text-decoration: none;
+}
+
+/* =====================
+   CONTACT SPLIT SECTION
+===================== */
+.contact-section-split {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 80px 20px;
+  gap: 50px;
+  flex-wrap: wrap;
+}
+
+.contact-left,
+.contact-right {
+  flex: 1 1 400px;
+  max-width: 600px;
+}
+
+.contact-small-heading {
+  font-size: 1rem;
+  color: #BB961F;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+.contact-big-heading {
+  font-size: 2rem;
+  margin-bottom: 8px;
+  line-height: 1.3;
+  font-weight: 700;
+}
+
+.contact-paragraph {
+  font-size: 1rem;
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 0;
+}
+
+/* =====================
+   CONTACT FORM
+===================== */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  padding: 10px;
+  font-size: 1rem;
+  border: 1px solid #ccc;
+  resize: vertical;
+}
+
+.contact-form textarea {
+  min-height: 120px;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+  outline: none;
+}
+
+.contact-cta-button {
+  background-color: #BB961F;
+  color: #fff;
+  border: 1px solid transparent;
+  padding: 12px 28px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+  width: fit-content;
+  align-self: flex-start;
+}
+
+.contact-cta-button:hover {
+  background-color: #fff;
+  color: #BB961F;
+  border: 1px solid #BB961F;
+}
+
+/* =====================
+   CONTACT MAP
+===================== */
+.contact-map {
+  width: 100%;
+  height: 450px;
+  margin-top: 0;              /* remove extra gap */
+  display: block;
+  position: relative;
+  overflow: hidden;
+}
+.contact-map iframe {
+  position: absolute;         /* 🔥 key fix */
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+/* =====================
+   MOBILE RESPONSIVE (CLEAN)
+===================== */
+@media (max-width: 768px) {
+    .contact-left,
+  .contact-right {
+    flex: unset;        /* 🔥 KEY FIX */
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .contact-section-split {
+    flex-direction: column;
+    padding: 24px 16px; /* tighter */
+    gap: 12px;          /* tighter */
+  }
+  /* Banner */
+  .contact-banner {
+    min-height: 35vh;
+  }
+
+  .contact-content h1 {
+    font-size: 2.2rem;
+  }
+
+  /* Split layout */
+  .contact-section-split {
+    flex-direction: column;   /* text first, form second */
+    padding: 32px 16px;       /* 🔥 reduced vertical space */
+    gap: 16px;                /* 🔥 tighter spacing */
+    text-align: left;
+  }
+
+  .contact-left,
+  .contact-right {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .contact-big-heading {
+    font-size: 1.5rem;
+    margin-bottom: 6px;
+  }
+
+  .contact-paragraph {
+    font-size: 0.95rem;
+  }
+
+  /* Form */
+  .contact-form {
+    align-items: left;
+    gap: 12px;
+  }
+
+  .contact-cta-button {
+    align-self: left;
+  }
+
+  /* Map */
+  .contact-map {
+    height: 320px;
+  }
+}
+@media (max-width: 768px) {
+  .order-banner {
+    min-height: 35vh; /* same as contact page banner */
+  }
+
+  .order-content h1 {
+    font-size: 2.2rem; /* optional, already set */
+  }
+
+  .order-big-heading {
+    font-size: 1.5rem; /* optional, already set */
+  }
+}

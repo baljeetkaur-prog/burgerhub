@@ -1,0 +1,237 @@
+@font-face {
+  font-family: 'MinionPro';
+  src: url('/fonts/MinionPro-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ICON WRAPPER */
+.service-icon-wrap {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  flex-shrink: 0;
+  margin-right: 10px;
+}
+
+/* ICON */
+.service-icon {
+  width: 100px;
+  height: 100px;
+}
+
+/* TEXT */
+.service-subtitle {
+  color: #5a5a5a;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+.service-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #000;
+  font-family: 'MinionPro', serif;
+}
+
+.service-desc {
+  font-size: 1.1rem;
+  color: #444;
+  line-height: 1.5;
+  font-family: 'MinionPro', serif;
+  margin-top: 6px;
+  margin-bottom: 0;
+}
+
+/* ===== DESKTOP SPACING ===== */
+section {
+  overflow-x: hidden;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+/* ===== RESPONSIVE FOR MOBILE ===== */
+@media (max-width: 991px) {
+  section {
+    padding-top: 30px;
+    padding-bottom: 30px;
+  }
+
+  .row.g-3 {
+    row-gap: 16px;
+  }
+
+  .col-lg-4 {
+    flex: 0 0 100%;
+    max-width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .d-flex.flex-column {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+
+  .service-icon-wrap {
+    width: 60px;
+    height: 60px;
+    margin-bottom: 6px;
+  }
+
+  .service-icon {
+    width: 70px;
+    height: 70px;
+  }
+
+  .service-subtitle,
+  .service-title,
+  .service-desc {
+    text-align: left;
+  }
+
+  .service-desc {
+    margin-top: 0;
+    margin-bottom: 0;
+  }
+}
+
+/* ENJOY SECTION */
+.enjoy-section {
+  margin-top: 120px;
+}
+
+.enjoy-title {
+  color: #BB961F;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1.5;
+}
+
+.enjoy-desc {
+  font-family: 'MinionPro', serif;
+  color: #000;
+  font-size: 2rem;
+  max-width: 800px;
+  font-weight: 700;
+  margin: 0 auto 80px auto;
+  line-height: 1.6;
+}
+
+/* POINTERS */
+.pointer-item {
+  text-align: left;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.pointer-number-wrap {
+  width: 40px;
+  height: 40px;
+  background-color: #BB961F;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.pointer-number {
+  color: #fff;
+  font-weight: 700;
+  font-family: 'MinionPro', serif;
+  font-size: 1.2rem;
+}
+
+.pointer-text {
+  margin-left: 0; /* reset, handled by flex gap */
+}
+
+.pointer-title {
+  color: #BB961F;
+  font-size: 1.2rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.pointer-desc {
+  font-family: 'MinionPro', serif;
+  font-size: 0.95rem;
+  color: #333;
+  line-height: 1.4;
+  margin-bottom: 0;
+}
+
+/* BURGER MAP */
+.burger-map {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+}
+
+/* ----------------- RESPONSIVE ----------------- */
+@media (max-width: 991px) {
+  section {
+    padding-top: 40px;
+    padding-bottom: 40px;
+  }
+
+  .pointers-row {
+    row-gap: 24px;
+  }
+
+  .pointer-item {
+    flex-direction: row;      /* number + heading in same line */
+    align-items: flex-start;
+    justify-content: flex-start;
+    width: 100%;             /* full width */
+  }
+
+  .pointer-number-wrap {
+    margin-bottom: 0;        /* no extra spacing */
+  }
+
+  .pointer-text {
+    margin-left: 12px;       /* spacing between number and text */
+  }
+
+  .col-md-4 {
+    max-width: 100%;         /* full width columns */
+    flex: 0 0 100%;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+
+  .burger-map img {
+    width: 100%;
+    height: auto;
+  }
+}
+@media (max-width: 991px) {
+  .pointer-item {
+    flex-direction: row !important; /* force row on mobile */
+    align-items: flex-start;
+    width: 100%;
+  }
+
+  .pointer-text {
+    margin-left: 12px;  /* spacing between number and text */
+  }
+
+  .pointer-desc {
+    margin-top: 4px;    /* optional: small spacing under title */
+  }
+
+  .col-md-4 {
+    max-width: 100%;
+    flex: 0 0 100%;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}

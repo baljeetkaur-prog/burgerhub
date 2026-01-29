@@ -1,0 +1,343 @@
+@font-face {
+  font-family: 'MinionPro';
+  src: url('/fonts/MinionPro-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+/* ===== SECTION ===== */
+.menu-section {
+  padding: 0px 0;
+  padding-bottom: 50px; 
+}
+
+/* ===== TITLE ===== */
+.menu-heading {
+  max-width: 700px;
+  margin: 0 auto 60px;
+}
+
+.menu-title {
+  color: #BB961F;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+  letter-spacing: 1.5;
+}
+
+.menu-desc {
+  font-family: 'MinionPro', serif;
+  color: #000;
+  font-size: 2rem;
+  max-width: 800px;
+  font-weight: 700;
+  margin: 0 auto 80px auto;
+  line-height: 1.6;
+}
+
+/* ===== MENU LIST ===== */
+.menu-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 40px 60px;
+}
+
+/* ===== MENU ITEM ===== */
+.menu-item {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.menu-img img {
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ===== CONTENT ===== */
+.menu-content {
+  width: 100%;
+}
+
+.menu-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.menu-name {
+  font-family: 'MinionPro', serif;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.menu-item-desc {
+  font-size: 0.95rem;
+  color: #999;
+  font-family: 'MinionPro', serif;
+  line-height: 1.5;
+  text-align: left;
+}
+
+/* ===== DOTS + PRICES ===== */
+.menu-prices {
+  display: flex;
+  gap: 16px;
+  color: #999;
+  font-size: 0.95rem; 
+  white-space: nowrap;
+}
+
+/* ===== SIZE LABELS ===== */
+.menu-prices {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: 16px;
+  text-align: center;
+  color: #999;
+  white-space: nowrap;
+}
+
+.menu-prices > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.menu-prices .price {
+  font-size: 1.2rem;
+  color: #000;
+  font-family: 'MinionPro', serif;
+}
+
+.menu-prices .size {
+  font-size: 0.7rem;
+  font-weight: 700; 
+}
+
+/* DOT LEADER */
+.menu-heading-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.menu-heading-row::after {
+  content: "..........................................................";
+  flex: 1;
+  margin-left: 10px;
+  color: #ccc;
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 991px) {
+  .menu-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+.menu-top {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* LEFT TEXT */
+.menu-text {
+  flex: 1;
+  position: relative;
+}
+
+.menu-prices {
+  background: #fff;
+  padding-left: 10px;
+  z-index: 2;
+}
+
+/* ===== MOBILE LAYOUT FIX ===== */
+@media (max-width: 768px) {
+
+  .menu-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  /* IMAGE ALWAYS FIRST */
+  .menu-img {
+    order: 1;
+    margin-bottom: 14px;
+  }
+
+  /* TEXT + PRICE */
+  .menu-top {
+    flex-direction: column;
+    width: 100%;
+    gap: 6px;
+    order: 2;
+  }
+
+  .menu-text {
+    width: 100%;
+  }
+
+  /* REMOVE DOTS AFTER HEADING */
+  .menu-heading-row::after {
+    content: none;
+  }
+
+  /* ADD DOTS AFTER DESCRIPTION */
+  .menu-item-desc::after {
+    content: "........................................";
+    display: block;
+    margin: 10px 0 8px;
+    color: #ccc;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    white-space: nowrap;
+    overflow: hidden;
+  }
+
+  /* PRICE */
+  .menu-prices {
+    order: 3;
+    margin-top: 6px;
+    padding-left: 0;
+    align-self: flex-start;
+  }
+}
+@media (max-width: 768px) {
+  .menu-item {
+    flex-direction: column; /* stack vertically */
+    align-items: flex-start;
+  }
+
+  /* IMAGE FIRST */
+  .menu-img {
+    order: 0; /* image always first */
+    margin-bottom: 14px;
+  }
+
+  .menu-content {
+    order: 1; /* everything else after image */
+    width: 100%;
+  }
+
+  .menu-top {
+    flex-direction: column;
+    gap: 6px;
+    width: 100%;
+  }
+
+  .menu-prices {
+    order: 2; /* if needed, but it's inside menu-top */
+    margin-top: 6px;
+    padding-left: 0;
+  }
+}
+/* ===== MOBILE BREATHING SPACE ===== */
+@media (max-width: 991px) {
+  .menu-section .container {
+    padding-left: 16px;   /* same as carousel-section */
+    padding-right: 16px;
+  }
+}
+/* ===== MOBILE IMAGE FIX ===== */
+@media (max-width: 768px) {
+  .menu-img img {
+    display: block;      /* remove descender space */
+    margin: 0;           /* remove any extra margins */
+  }
+
+  .menu-item {
+    gap: 12px;           /* optional: reduce spacing between image and content */
+  }
+
+  .menu-top {
+    gap: 4px;            /* reduce gap between name/description and prices */
+  }
+
+  .menu-item-desc::after {
+    margin: 6px 0 4px;   /* tighten dots after description */
+  }
+}
+
+/* ===== MOBILE BREATHING SPACE ===== */
+@media (max-width: 991px) {
+  .menu-section .container {
+    padding-left: 16px;   /* breathing space on left */
+    padding-right: 16px;  /* breathing space on right */
+  }
+
+  .menu-list {
+    grid-template-columns: 1fr; /* stack items vertically */
+    gap: 30px;                  /* reduce gap for mobile */
+  }
+
+  .menu-item {
+    width: 100%;
+    gap: 12px; /* optional: reduce space between image and content */
+  }
+}
+@media (max-width: 768px) {
+  .menu-item-desc::after {
+    white-space: normal;  /* allow wrapping */
+    content: "........................................";
+    display: block;
+    margin: 6px 0 4px;
+  }
+}
+@media (max-width: 768px) {
+  .menu-text {
+    width: 100%;  /* ensures description and heading start from same left edge */
+  }
+
+  .menu-top {
+    flex-direction: column;
+    align-items: flex-start; /* left-align all items */
+    gap: 6px;
+    width: 100%;
+  }
+}
+@media (max-width: 768px) {
+  /* Keep image first */
+  .menu-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .menu-img {
+    order: 0;
+    margin-bottom: 10px;
+  }
+
+  .menu-top {
+    flex-direction: row;           /* keep text and price in one row */
+    justify-content: space-between;
+    width: 100%;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .menu-text {
+    flex: 1;                       /* take remaining space */
+  }
+
+  .menu-prices {
+    flex-shrink: 0;                 /* prevent price from shrinking */
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #000;
+    margin-top: 0;                  /* remove previous spacing adjustments */
+  }
+
+  /* Remove dots after description on mobile */
+  .menu-item-desc::after {
+    content: none;
+  }
+}

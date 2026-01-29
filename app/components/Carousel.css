@@ -1,0 +1,213 @@
+.carousel-section {
+  background: linear-gradient(to bottom, #f78a20 0%, #f0710c 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.carousel-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* ---------- LEFT ---------- */
+.carousel-left {
+  max-width: 600px;
+  color: #fff;
+}
+
+.burger-text-img {
+  margin-bottom: 20px;
+}
+
+.carousel-desc {
+  font-size: 1.15rem;
+  line-height: 1.8;
+  margin-bottom: 36px;
+}
+
+.carousel-btn {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #fff;
+  padding: 10px 26px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.carousel-btn:hover {
+  background: #000;
+  color: #fff;
+  border: 1px solid #000; 
+}
+
+/* ---------- RIGHT ---------- */
+.carousel-right {
+  position: relative;
+}
+
+.burger-img {
+  z-index: 2;
+  position: relative;
+  transform: scale(1.08);
+}
+
+/* ---------- ARROWS ---------- */
+.arrow {
+  position: absolute;
+  z-index: 1;
+}
+
+.arrow-up {
+  top: -90px;
+  right: 40px;
+}
+
+.arrow-down {
+  bottom: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ---------- PRICE TEXT ---------- */
+.price-text {
+  position: absolute;
+  bottom: 0px;
+  left: 50px;
+  font-size: 2rem;
+  font-weight: 700;
+  font-family: 'Pacifico', cursive;
+  color: #fff;
+  z-index: 3;
+  padding: 5px 12px;
+  border-radius: 12px;
+}
+
+/* ---------- BELOW PRICE TEXT ---------- */
+.below-price-text {
+  position: absolute;
+  bottom: -120px;   /* slightly below price */
+  left: -10px;
+  max-width: 300px;
+  color: #fff;
+  font-size: 1rem;
+  line-height: 1.5;
+  z-index: 3;
+}
+
+/* ---------- TOP RIGHT TEXT ---------- */
+.top-right-text {
+  position: absolute;
+  top: -120px;
+  right: 170px;
+  max-width: 250px;
+  text-align: right;
+  color: #000;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  z-index: 4;
+  font-style: italic;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 991px) {
+  .carousel-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .carousel-right {
+    margin-top: 50px;
+  }
+
+  .arrow-up {
+    right: 0;
+  }
+
+  .price-text, .below-price-text, .top-right-text {
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    text-align: center;
+  }
+
+  .below-price-text {
+    bottom: -40px;
+  }
+
+  .top-right-text {
+    top: 0;
+    max-width: 80%;
+  }
+}
+@media (max-width: 991px) {
+  .carousel-content {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .carousel-right {
+    margin-top: 50px;
+  }
+
+  /* HIDE THESE ON SMALL SCREENS */
+  .top-right-text,
+  .arrow-up,
+  .arrow-down,
+  .below-price-text {
+    display: none;
+  }
+
+  /* KEEP PRICE CENTERED */
+  .price-text {
+    left: 50%;
+    bottom:-30px;
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+  }
+
+  /* Burger stays visible & centered */
+  .burger-img {
+    transform: scale(1);
+  }
+}
+@media (max-width: 991px) {
+  .carousel-section {
+    padding-bottom: 80px; /* creates space for price */
+  }
+
+  .price-text {
+    left: 20%;
+    bottom: -40px;        /* keep it inside now */
+    transform: translateX(-50%);
+    font-size: 1.8rem;
+  }
+}
+@media (max-width: 991px) {
+  .carousel-section {
+    padding-top: 60px;     /* pushes content down */
+    padding-bottom: 80px;  /* already added for price */
+  }
+}
+@media (max-width: 991px) {
+  .carousel-left {
+    width: 100%;
+    text-align: left;   /* key fix */
+    align-self: flex-start;
+  }
+
+  .burger-text-img {
+    margin-left: 0;     /* ensure image stays left */
+  }
+
+  .carousel-btn {
+    align-self: flex-start;
+  }
+}
+@media (max-width: 991px) {
+  .carousel-left {
+    padding: 0 16px;   /* mobile breathing room */
+  }
+}

@@ -1,0 +1,249 @@
+.burger-navbar {
+  background-color: #f78a20;
+  padding: 14px 0;
+  position: sticky;   /* ⬅ makes it sticky */
+  top: 0;             /* ⬅ stick to top */
+  left: 0;
+  width: 100%;
+  z-index: 1300;      /* ⬅ keep it above other content */
+  transition: all 0.3s ease;
+}
+.burger-logo {
+  font-family: 'MinionPro', serif;   /* 👈 added */
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff !important;
+  text-decoration: none;
+}
+
+.burger-nav-link {
+  display: inline-flex;          /* 👈 KEY FIX */
+  align-items: center;           /* 👈 vertical centering */
+  gap: 5px;
+
+  color: #fff !important;
+  font-weight: 500;
+  margin-right: 20px;
+  text-decoration: none;
+  transition: opacity 0.3s ease;
+}
+
+
+.burger-nav-link:hover {
+  opacity: 0.8;
+  text-decoration: none;   /* 👈 SAFETY */
+}
+.search-icon {
+  font-size: 1.4rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+.nav-order-btn {
+  background-color: #fff;
+  color: #f78a20;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 30px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.nav-order-btn:hover {
+  background-color: #000;
+  color: #fff;
+}
+.nav-arrow {
+  font-size: 0.9rem;
+  margin-top: 1px;               /* small optical adjustment */
+}
+/* ---------------- MOBILE / DESKTOP VISIBILITY ---------------- */
+.mobile-hamburger,
+.mobile-logo {
+  display: none;
+}
+
+.desktop-only {
+  display: block;
+}
+
+/* ---------------- HAMBURGER ---------------- */
+.mobile-hamburger svg {
+  font-size: 1.8rem;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* ---------------- SIDEBAR ---------------- */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: -260px;
+  width: 260px;
+  height: 100vh;
+  background: #fff;
+  z-index: 1200;
+  padding: 20px;
+  transition: left 0.3s ease;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+  font-size: 1.2rem;
+}
+
+.sidebar-header svg {
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+.sidebar-links {
+  list-style: none;
+  padding: 0;
+  margin-top: 30px;
+}
+
+.sidebar-links li {
+  margin-bottom: 20px;
+}
+
+.sidebar-links a {
+  text-decoration: none;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+/* ---------------- OVERLAY ---------------- */
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1100;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 991px) {
+
+  /* hide desktop nav completely */
+  .desktop-left {
+    display: none !important;
+  }
+
+  /* show hamburger + mobile logo */
+  .mobile-hamburger,
+  .mobile-logo {
+    display: block;
+  }
+
+  /* perfectly center logo */
+  .mobile-logo {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    margin: 0;
+  }
+
+  /* hide search icon */
+  .desktop-only {
+    display: none !important;
+  }
+
+  /* reduce navbar height */
+  .burger-navbar {
+    padding: 12px 0;
+  }
+}
+
+/* ---------------- FIX BOOTSTRAP NAV HEIGHT ---------------- */
+.navbar {
+  min-height: auto;
+}
+
+.navbar-container {
+  position: relative; /* for centered logo */
+}
+
+/* remove bootstrap ul spacing */
+.navbar-nav {
+  margin: 0;
+  padding: 0;
+}
+/* SCROLLED STATE */
+.burger-navbar.scrolled {
+  background-color: #fff !important;
+  transition: all 0.3s ease;
+}
+
+/* Links, logo, icons */
+.burger-navbar.scrolled .burger-logo,
+.burger-navbar.scrolled .burger-nav-link,
+.burger-navbar.scrolled .nav-arrow,
+.burger-navbar.scrolled .search-icon {
+  color: #000 !important;
+}
+
+/* Button */
+.burger-navbar.scrolled .nav-order-btn {
+  background-color: #000;
+  color: #fff;   /* text stays white on black bg */
+}
+
+.burger-navbar.scrolled .nav-order-btn:hover {
+  background-color: #f78a20;
+  color: #fff;
+}
+/* SCROLLED STATE */
+.burger-navbar.scrolled {
+  background-color: #fff !important;
+  transition: all 0.3s ease;
+}
+
+/* Links, logo, icons (desktop) */
+.burger-navbar.scrolled .burger-logo,
+.burger-navbar.scrolled .burger-nav-link,
+.burger-navbar.scrolled .nav-arrow,
+.burger-navbar.scrolled .search-icon {
+  color: #000 !important;
+}
+
+/* Button */
+.burger-navbar.scrolled .nav-order-btn {
+  background-color: #000;
+  color: #fff;   /* text stays white on black bg */
+}
+
+.burger-navbar.scrolled .nav-order-btn:hover {
+  background-color: #f78a20;
+  color: #fff;
+}
+
+/* ---------------- MOBILE ELEMENTS ---------------- */
+/* Hamburger icon */
+.burger-navbar.scrolled .mobile-hamburger svg {
+  color: #000 !important;
+}
+
+/* Mobile logo */
+.burger-navbar.scrolled .mobile-logo {
+  color: #000 !important;
+}
+
+/* Sidebar links */
+.sidebar-links a {
+  color: #333; /* default dark text */
+}
+
+.burger-navbar.scrolled + .sidebar .sidebar-header svg {
+  color: #000 !important; /* cross button */
+}
+
+.burger-navbar.scrolled + .sidebar .sidebar-header span {
+  color: #000 !important; /* Menu text */
+}

@@ -1,0 +1,173 @@
+.video-burger-section {
+  position: relative;
+  width: 100%;         /* changed from 100vw to 100% */
+  overflow: hidden;
+  padding-top: 0;
+  padding-bottom: 50px;
+  box-sizing: border-box; /* ensures padding doesn't add width */
+}
+
+.video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 500px; /* adjust as needed */
+}
+
+/* Burger image - full width */
+.burger-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block; /* remove inline spacing */
+}
+
+/* Dividers on overlay */
+.divider {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 60px; /* adjust divider height */
+  z-index: 2;
+}
+
+.top-divider {
+  top: 0;
+}
+
+.bottom-divider {
+  bottom: 0;
+}
+
+/* Play Button Overlay */
+.play-button-wrapper {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  cursor: pointer;
+  z-index: 3; /* above dividers */
+}
+
+/* Outer Ring */
+.ring {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  border: 2px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  animation: pulseRing 1.5s infinite;
+}
+.ring::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100px;
+  height: 100px;
+  border: 2px solid white;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  animation: pulseRing 1.5s infinite 0.75s; /* offset to create continuous ripple */
+}
+
+
+/* Inner Play Button Circle */
+.play-button {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  background: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4; /* above everything */
+}
+
+@keyframes pulseRing {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1.5);
+    opacity: 0;
+  }
+}
+/* Responsive */
+@media (max-width: 768px) {
+  .video-wrapper {
+    height: 300px;
+  }
+  .play-button-wrapper .ring {
+    width: 70px;
+    height: 70px;
+  }
+  .play-button {
+    width: 50px;
+    height: 50px;
+  }
+  .divider {
+    height: 40px; /* adjust for mobile */
+  }
+}
+/* Video Modal Overlay */
+.video-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.8); /* dark overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+/* Modal content */
+.video-modal-content {
+  position: relative;
+  width: 80%;
+  max-width: 1300px;
+  aspect-ratio: 16/9;
+  background: #000;
+  overflow: hidden;
+}
+
+/* Close button */
+.modal-close {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 2rem;
+  color: white;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.modal-close:hover {
+  color: #000;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .video-modal-content {
+    width: 95%;
+  }
+
+  .modal-close {
+    font-size: 1.5rem;
+  }
+}

@@ -1,0 +1,59 @@
+/* FULL WIDTH SECTION */
+.happySection {
+  width: 100%;
+  overflow: hidden;
+  padding-bottom:0; 
+}
+
+/* IMAGE GRID */
+.happyImageRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+/* IMAGE WRAPPER */
+.happyImageWrapper {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden; /* 🔒 scale stays inside */
+  cursor: pointer;
+}
+
+/* NEXT IMAGE ITSELF */
+.happyImage {
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* 🔥 CRITICAL FIXES FOR BLUR */
+  transform: translateZ(0);        /* forces crisp GPU rendering */
+  backface-visibility: hidden;     /* avoids subpixel blur */
+}
+
+/* WHITE OVERLAY */
+.happyOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.35);
+  opacity: 0;
+  transition: opacity 0.9s ease-in-out;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.happyImageWrapper:hover .happyOverlay {
+  opacity: 1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 991px) {
+  .happyImageRow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .happyImageRow {
+    grid-template-columns: 1fr;
+  }
+}

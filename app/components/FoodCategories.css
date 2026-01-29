@@ -1,0 +1,145 @@
+@font-face {
+  font-family: 'MinionPro';
+  src: url('/fonts/MinionPro-Regular.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+.food-categories {
+  padding: 80px 0;
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  max-width: 1300px; /* same as services */
+  width: 100%;
+}
+
+/* ---------------- GRID ---------------- */
+.food-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr); /* 6 units for flexibility */
+  gap: 0; /* no gap, images hug each other */
+}
+
+/* --------- ROW 1: 2 items equal width (shorter height) --------- */
+.food-grid .food-item:nth-child(1),
+.food-grid .food-item:nth-child(2) {
+  grid-row: 1;
+  aspect-ratio: 16 / 9; /* reduced height */
+}
+
+.food-grid .food-item:nth-child(1) { grid-column: 1 / 4; }
+.food-grid .food-item:nth-child(2) { grid-column: 4 / 7; }
+
+/* --------- ROW 2: 3 items equal width --------- */
+.food-grid .food-item:nth-child(3),
+.food-grid .food-item:nth-child(4),
+.food-grid .food-item:nth-child(5) {
+  grid-row: 2;
+  aspect-ratio: 3 / 2;
+}
+
+.food-grid .food-item:nth-child(3) { grid-column: 1 / 3; }
+.food-grid .food-item:nth-child(4) { grid-column: 3 / 5; }
+.food-grid .food-item:nth-child(5) { grid-column: 5 / 7; }
+
+
+/* ---------------- IMAGE ---------------- */
+.food-item {
+  position: relative;
+  overflow: hidden;
+}
+
+.food-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* fills container without distortion */
+  display: block;
+}
+
+.food-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start; /* keep content on left */
+}
+
+.food-title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.food-desc {
+  font-family: 'MinionPro', serif;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  max-width: 50%; /* restrict width */
+  word-wrap: break-word;
+}
+
+/* ---------------- RESPONSIVE ---------------- */
+@media (max-width: 991px) {
+  .food-grid {
+    grid-template-columns: 1fr; /* stack all images */
+  }
+
+  .food-item {
+    grid-column: 1 / 2;
+    grid-row: auto;
+    aspect-ratio: auto; /* natural aspect ratio */
+    height: 300px; /* fixed height for mobile */
+  }
+
+  .food-overlay {
+    padding: 15px;
+  }
+
+  .food-title {
+    font-size: 1.25rem;
+  }
+
+  .food-desc {
+    font-size: 0.9rem;
+  }
+}
+@media (max-width: 991px) {
+  .food-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: center; /* center children */
+  }
+
+  .food-item {
+    width: 100%;
+    max-width: 560px; /* 👈 control mobile width */
+    height: 300px;
+    aspect-ratio: unset;
+
+    /* reset grid */
+    grid-column: unset !important;
+    grid-row: unset !important;
+  }
+
+  .food-overlay {
+    padding: 15px;
+  }
+
+  .food-title {
+    font-size: 1.4rem;
+  }
+
+  .food-desc {
+    font-size: 0.9rem;
+    max-width: 40%;
+  }
+}
